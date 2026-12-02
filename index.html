@@ -251,7 +251,7 @@
                                 <h3>🟢 Google Drive</h3><span style="font-size:12px;color:var(--color-text-secondary);">Requires setup</span>
                             </div>
                             <div class="card__body">
-                                <p style="margin:0 0 12px;font-size:13px;color:var(--color-text-secondary);">Saves an <strong>encrypted</strong> file (<code>storewise-data.enc</code>) to each user's personal Google Drive. Google cannot read the contents.</p>
+                                <p style="margin:0 0 12px;font-size:13px;color:var(--color-text-secondary);">Saves an <strong>encrypted</strong> file (<code>storewise-data.enc</code>) to each user's personal Google Drive. Cloud integration is disabled in this portfolio demo.</p>
                                 <div id="active_gdrive" style="display:none;margin-bottom:12px;" class="status status--success">✅ Connected to Google Drive — auto-saving encrypted</div>
                                 <details style="margin-bottom:12px;">
                                     <summary style="cursor:pointer;font-size:13px;color:var(--color-primary);">⚙️ Setup instructions</summary>
@@ -265,7 +265,7 @@
                                     </ol>
                                 </details>
                                 <div style="display:flex;gap:8px;">
-                                    <button class="btn btn--primary" id="connect_gdrive">🟢 Connect Google Drive</button>
+                                    <button class="btn btn--primary" id="connect_gdrive" disabled>🟢 Connect Google Drive</button>
                                     <button class="btn btn--outline" id="gdrive_load_now" style="display:none;">↓ Load from Drive</button>
                                     <button class="btn btn--outline" id="disconnect_gdrive" style="display:none;">Disconnect</button>
                                 </div>
@@ -276,7 +276,7 @@
                                 <h3>🔵 Dropbox</h3><span style="font-size:12px;color:var(--color-text-secondary);">Requires setup</span>
                             </div>
                             <div class="card__body">
-                                <p style="margin:0 0 12px;font-size:13px;color:var(--color-text-secondary);">Saves an <strong>encrypted</strong> file to each user's Dropbox. Dropbox cannot read the contents. Works across all devices.</p>
+                                <p style="margin:0 0 12px;font-size:13px;color:var(--color-text-secondary);">Saves an <strong>encrypted</strong> file to each user's Dropbox. Cloud integration is disabled in this portfolio demo.</p>
                                 <div id="active_dropbox" style="display:none;margin-bottom:12px;" class="status status--success">✅ Connected to Dropbox — auto-saving encrypted</div>
                                 <details style="margin-bottom:12px;">
                                     <summary style="cursor:pointer;font-size:13px;color:var(--color-primary);">⚙️ Setup instructions</summary>
@@ -288,7 +288,7 @@
                                     </ol>
                                 </details>
                                 <div style="display:flex;gap:8px;">
-                                    <button class="btn btn--primary" id="connect_dropbox">🔵 Connect Dropbox</button>
+                                    <button class="btn btn--primary" id="connect_dropbox" disabled>🔵 Connect Dropbox</button>
                                     <button class="btn btn--outline" id="dropbox_load_now" style="display:none;">↓ Load from Dropbox</button>
                                     <button class="btn btn--outline" id="disconnect_dropbox" style="display:none;">Disconnect</button>
                                 </div>
@@ -398,7 +398,7 @@
     </div>
 </div>
 
-<script src="tour.js"></script>
+<script src="Tour.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
