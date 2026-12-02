@@ -1,0 +1,23 @@
+import { chromium } from 'playwright';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+const root=process.cwd();
+const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!path.startsWith(root+'/')&&path!==root){res.writeHead(403).end();return}const p=path===root?resolve(root,'index.html'):path;const data=await readFile(p);res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'})[extname(p)]||'application/octet-stream');res.end(data)}catch{res.writeHead(404).end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const page=await browser.newPage({acceptDownloads:true});
+const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('dialog',d=>d.accept());
+const check=(ok,msg)=>{if(!ok)throw Error(msg);console.log('PASS',msg)};
+try{await page.goto('http://127.0.0.1:'+server.address().port+'/');
+await page.locator('#lockScreen').waitFor();
+for(const k of '1234')await page.locator('#lockScreen [data-key="'+k+'"]').click();
+await page.waitForFunction(()=>document.getElementById('lockHint')?.textContent==='Confirm your PIN');
+for(const k of '1234')await page.locator('#lockScreen [data-key="'+k+'"]').click();
+await page.locator('#appShell').waitFor({state:'visible'});
+check(await page.locator('#connect_gdrive').isDisabled(),'Google cloud disabled');
+check(await page.locator('#connect_dropbox').isDisabled(),'Dropbox cloud disabled');
+check(await page.evaluate(()=>!localStorage.getItem('sw_gdrive_token')&&!localStorage.getItem('sw_dropbox_token')),'no persisted cloud tokens');
+check(Number(await page.locator('#totalProducts').innerText())>0,'sample inventory rendered');
+check(errors.length===0,'no uncaught page errors: '+errors.join('; '));
+}finally{await browser.close();server.close()}
