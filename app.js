@@ -410,13 +410,13 @@ class StoreWiseApp {
     // ═══════════════════════════════════════════════════════════════════════════
 
     connectGDrive() {
-        if (CONFIG.GOOGLE_CLIENT_ID.startsWith('YOUR_')) { this.showToast('⚠️ Add your Google Client ID to CONFIG in app.js first.','warning',7000); return; }
-        window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${CONFIG.GOOGLE_CLIENT_ID}&redirect_uri=${encodeURIComponent(CONFIG.REDIRECT_URI)}&response_type=token&scope=${encodeURIComponent('https://www.googleapis.com/auth/drive.file')}&state=gdrive`;
+        this.showToast('Cloud sync disabled in public portfolio demo. Use fictional local data only.','warning',7000);
     }
+
 
     async handleGDriveCallback(token) {
         this.gdriveToken=token; this.syncProvider='gdrive';
-        localStorage.setItem('sw_sync_provider','gdrive'); localStorage.setItem('sw_gdrive_token',token);
+        localStorage.setItem('sw_sync_provider','gdrive'); 
         await this.loadFromGDrive(); this.updateSyncStatus();
     }
 
@@ -466,13 +466,13 @@ class StoreWiseApp {
     // ═══════════════════════════════════════════════════════════════════════════
 
     connectDropbox() {
-        if (CONFIG.DROPBOX_APP_KEY.startsWith('YOUR_')) { this.showToast('⚠️ Add your Dropbox App Key to CONFIG in app.js first.','warning',7000); return; }
-        window.location.href = `https://www.dropbox.com/oauth2/authorize?client_id=${CONFIG.DROPBOX_APP_KEY}&response_type=token&redirect_uri=${encodeURIComponent(CONFIG.REDIRECT_URI)}&state=dropbox`;
+        this.showToast('Cloud sync disabled in public portfolio demo. Use fictional local data only.','warning',7000);
     }
+
 
     async handleDropboxCallback(token) {
         this.dropboxToken=token; this.syncProvider='dropbox';
-        localStorage.setItem('sw_sync_provider','dropbox'); localStorage.setItem('sw_dropbox_token',token);
+        localStorage.setItem('sw_sync_provider','dropbox'); 
         await this.loadFromDropbox(); this.updateSyncStatus();
     }
 
@@ -507,22 +507,17 @@ class StoreWiseApp {
     // ═══════════════════════════════════════════════════════════════════════════
 
     handleOAuthCallback() {
-        const hash = window.location.hash; if (!hash) return;
-        const params = new URLSearchParams(hash.substring(1));
-        const token  = params.get('access_token'), state = params.get('state');
-        if (!token) return;
-        window.history.replaceState({},document.title,window.location.pathname);
-        if (state==='gdrive')  this.handleGDriveCallback(token);
-        if (state==='dropbox') this.handleDropboxCallback(token);
+        const params = new URLSearchParams(window.location.hash.substring(1));
+        if (params.has('access_token')) window.history.replaceState({},document.title,window.location.pathname+window.location.search);
     }
 
+
     restoreCloudConnections() {
-        const p = localStorage.getItem('sw_sync_provider')||'local';
-        this.syncProvider = p;
-        if (p==='gdrive')  { const t=localStorage.getItem('sw_gdrive_token');  if(t){this.gdriveToken=t;this.gdriveFileId=localStorage.getItem('sw_gdrive_file_id');}else this.syncProvider='local'; }
-        if (p==='dropbox') { const t=localStorage.getItem('sw_dropbox_token'); if(t) this.dropboxToken=t; else this.syncProvider='local'; }
-        if (p==='filesystem') { this.syncProvider='local'; localStorage.setItem('sw_sync_provider','local'); }
+        ['sw_gdrive_token','sw_dropbox_token','sw_gdrive_file_id'].forEach(key=>localStorage.removeItem(key));
+        this.gdriveToken=null; this.dropboxToken=null; this.gdriveFileId=null;
+        this.syncProvider='local'; localStorage.setItem('sw_sync_provider','local');
     }
+
 
     updateSyncStatus() {
         const icons  = {local:'💾',gdrive:'🟢',dropbox:'🔵',filesystem:'📁'};
