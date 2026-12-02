@@ -26,3 +26,6 @@ Create a fictional SKU; sell within and beyond available stock; verify quantity 
 
 ## Quality update — December 2026
 The tour script reference now matches the actual case-sensitive filename. Cloud authorization controls are disabled for the public portfolio demo, OAuth callback no longer imports tokens, legacy token keys are removed on unlock, and token persistence calls were removed. Existing cloud helper code is retained but not advertised as a supported integration. Use fictional local data only; browser execution, cryptography and security have not been independently validated. This is a risk-reduction measure, not a security certification.
+
+## Continuous improvement history
+[Improvement log](IMPROVEMENT_LOG.md) — dated changes, scoped QA evidence, unresolved defects and next actions.
