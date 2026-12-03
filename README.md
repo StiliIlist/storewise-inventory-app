@@ -4,6 +4,17 @@
 
 Explores inventory visibility, stock alerts, point-of-sale workflows, sales trends, product and supplier records, and data-management controls. The interface also exposes PIN, encryption and sync settings; their security and integration functionality have not been independently validated.
 
+## Management case brief
+**Situation / task:** Maintain local stock and transaction records and identify replenishment alerts.
+
+**Analysis / solution:** Local inventory workflow, PIN access, sample dashboard and threshold checks.
+
+**Recommendation / illustrative result:** Use low-stock flags as investigation triggers, not proof of inventory accuracy.
+
+**Validation and lessons:** Browser smoke passed previously; encryption, security and integration readiness not certified.
+
+[Continuous improvement history](IMPROVEMENT_LOG.md)
+
 ## Review
 Open [index.html](index.html) from a local copy alongside the JavaScript and CSS files. The source references Chart.js via a CDN. Check filename case and script loading before deployment.
 
